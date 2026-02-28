@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jam Digital</title>
+  <style>
+        /* Mengatur tampilan dasar dari halaman */
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #b5caf1;
+    }
+
+    /* Gaya untuk div jam-digital */
+    #jam-digital {
+      font-size: 50px;
+      font-weight: bold;
+      color: #242222;
+      background-color: #e7d8e2;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+  </style>
+</head>
+<body>
+  <div id="jam-digital">
+    <span id="jam"></span>:<span id="menit"></span>:<span id="detik"></span>
+  </div>
+
+  <script>
+
+    function tampilkanWaktu(){
+    // Ambil waktu sekarang
+    let waktu = new Date();
+    let jam = waktu.getHours();
+    let menit = waktu.getMinutes();
+    let detik = waktu.getSeconds();
+
+    // Buat selalu 2 digit dengan cara sederhana
+    jam = jam < 10 ? '0' + jam : jam;
+    menit = menit < 10 ? '0' + menit : menit;
+    detik = detik < 10 ? '0' + detik : detik;
+
+    // Tampilkan di halaman
+    document.getElementById('jam').textContent = jam;
+    document.getElementById('menit').textContent = menit;
+    document.getElementById('detik').textContent = detik;
+    }
+
+    // Jalankan fungsi setiap 1 detik
+    setInterval(tampilkanWaktu, 1000);
+
+    // Jalankan sekali saat halaman baru dibuka
+    tampilkanWaktu();  
+
+  </script>
+</body>
+</html>
